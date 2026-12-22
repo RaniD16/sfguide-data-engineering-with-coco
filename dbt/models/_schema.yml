@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: customers
+    columns:
+      - name: customer_key
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_name
+        data_tests:
+          - not_null
+      - name: market_segment
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['AUTOMOBILE', 'BUILDING', 'FURNITURE', 'HOUSEHOLD', 'MACHINERY']
+      - name: nation
+        data_tests:
+          - not_null
+      - name: region
+        data_tests:
+          - not_null
+
+  - name: orders_summary
+    columns:
+      - name: order_key
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('customers')
+                field: customer_key
+      - name: order_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['F', 'O', 'P']
+      - name: order_priority
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['1-URGENT', '2-HIGH', '3-MEDIUM', '4-NOT SPECIFIED', '5-LOW']
+      - name: order_date
+        data_tests:
+          - not_null
+      - name: order_total_price
+        data_tests:
+          - not_null
+
+  - name: supplier_performance
+    description: Performance metrics per supplier (total orders, revenue net of discount, average discount).
+    columns:
+      - name: supplier_key
+        data_tests:
+          - not_null
+          - unique
